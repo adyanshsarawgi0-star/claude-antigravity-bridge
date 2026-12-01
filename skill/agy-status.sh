@@ -3,6 +3,7 @@
 # The email is HIDDEN unless you pass --email.
 #
 # Usage: agy-status.sh [--email]
+# Env:   AGY_PROFILE=<N|main>  check another profile (see agy-accounts.sh)
 set -euo pipefail
 
 SHOW_EMAIL=0
@@ -11,10 +12,17 @@ SHOW_EMAIL=0
 AGY="${AGY_BIN:-$(command -v agy || echo "$HOME/.local/bin/agy")}"
 [ -x "$AGY" ] || { echo "agy not found. Install: curl -fsSL https://antigravity.google/cli/install.sh | bash" >&2; exit 1; }
 
+if [ -n "${AGY_PROFILE:-}" ] && [ "$AGY_PROFILE" != main ]; then
+  case "$AGY_PROFILE" in *[!0-9]*) echo "AGY_PROFILE must be a number or main" >&2; exit 2;; esac
+  export HOME="${AGY_PROFILES_DIR:-$HOME/.agy_accounts}/acc$AGY_PROFILE"
+  [ -d "$HOME/.gemini" ] || { echo "profile $AGY_PROFILE is not set up. Run: agy-accounts.sh login $AGY_PROFILE" >&2; exit 2; }
+fi
 ACCOUNTS_FILE="$HOME/.gemini/google_accounts.json"
 
 echo "== Accounts =="
-if [ -f "$ACCOUNTS_FILE" ]; then
+if [ -n "${AGY_PROFILE:-}" ] && [ "$AGY_PROFILE" != main ]; then
+  if [ -s "$HOME/.gemini/antigravity-cli/antigravity-oauth-token" ]; then echo "Profile $AGY_PROFILE: signed in"; else echo "Profile $AGY_PROFILE: not signed in"; fi
+elif [ -f "$ACCOUNTS_FILE" ]; then
   python3 -I - "$ACCOUNTS_FILE" "$SHOW_EMAIL" <<'PY'
 import json, sys
 path, show = sys.argv[1], sys.argv[2] == "1"

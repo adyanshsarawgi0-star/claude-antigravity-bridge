@@ -11,12 +11,23 @@
 #        AGY_REVIEW=0 skip the self-review pass (good for tiny edits)
 #        AGY_ALLOW   JSON list replacing the command allowlist below
 #        AGY_BIN     path to agy if it is not on your PATH
+#        AGY_PROFILE run as another signed-in account: a number (2, 3, ...) or main.
+#                    See agy-accounts.sh. Needs that profile to be signed in.
 set -euo pipefail
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
 AGY="${AGY_BIN:-$(command -v agy || echo "$HOME/.local/bin/agy")}"
 MODEL="${AGY_MODEL:-gemini-4-hydrogen-high}"
 TIMEOUT="${AGY_TIMEOUT:-900s}"
+
+# Optional: run agy as another signed-in account (its own home folder, see agy-accounts.sh)
+AGY_HOME=""
+if [[ -n "${AGY_PROFILE:-}" && "$AGY_PROFILE" != "main" ]]; then
+  [[ "$AGY_PROFILE" =~ ^[0-9]+$ ]] || { echo "AGY_PROFILE must be a number or 'main'" >&2; exit 2; }
+  AGY_HOME="${AGY_PROFILES_DIR:-$HOME/.agy_accounts}/acc$AGY_PROFILE"
+  [[ -d "$AGY_HOME/.gemini" ]] || { echo "profile $AGY_PROFILE is not set up. Run: agy-accounts.sh login $AGY_PROFILE" >&2; exit 2; }
+fi
+run_agy() { if [[ -n "$AGY_HOME" ]]; then HOME="$AGY_HOME" "$AGY" "$@"; else "$AGY" "$@"; fi; }
 
 # Headless agy can't ask for permission: ANY command not allowed here is auto-denied
 # and ends the run with no output. So pre-allow read-only look-around commands
@@ -37,10 +48,10 @@ $(cat "$DIR/think-like-claude.md")
 $task"
 
 echo "== Pass 1: implement ($MODEL) ==" >&2
-"$AGY" -p "$prompt" --model "$MODEL" --mode accept-edits --settings "$SETTINGS" --print-timeout "$TIMEOUT"
+run_agy -p "$prompt" --model "$MODEL" --mode accept-edits --settings "$SETTINGS" --print-timeout "$TIMEOUT"
 
 if [[ "${AGY_REVIEW:-1}" != "0" ]]; then
   echo "== Pass 2: self-review ($MODEL) ==" >&2
-  "$AGY" -c -p "$LIMITS
+  run_agy -c -p "$LIMITS
 $(cat "$DIR/self-review.md")" --model "$MODEL" --mode accept-edits --settings "$SETTINGS" --print-timeout "$TIMEOUT"
 fi

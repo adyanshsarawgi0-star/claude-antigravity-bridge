@@ -58,10 +58,18 @@ When the user asks how many accounts are signed in, how much usage is left, or "
 ```bash
 ~/.claude/skills/antigravity-delegate/agy-status.sh
 ```
-It prints the account count, the weekly and 5-hour limit left, and credits. **Never show the email** unless the user asks for it; then run it with `--email`. It cannot tell Free from Pro: say that, and send the user to the Antigravity account page. Usage is for the active account only. To sign in with another account, the user has to run `agy` in their own terminal (you can't enter passwords for them).
+It prints the account count, the weekly and 5-hour limit left, and credits. **Never show the email** unless the user asks for it; then run it with `--email`. It cannot tell Free from Pro: say that, and send the user to the Antigravity account page. Usage is for one account at a time.
+
+### More than one account (profiles)
+`agy` keeps one sign-in per home folder, so extra accounts live in profiles: `~/.agy_accounts/acc2`, `acc3`, ... (`main` = the normal sign-in).
+- `~/.claude/skills/antigravity-delegate/agy-accounts.sh list` - which profiles have a saved sign-in (never shows emails).
+- `agy-accounts.sh status N` or `AGY_PROFILE=N agy-status.sh` - usage left for profile N.
+- Run a task as a profile: `AGY_PROFILE=N ~/.claude/skills/antigravity-delegate/run.sh task.txt` (or `agy-accounts.sh run N task.txt`). Use the profile the user names; otherwise `main`.
+- **Signing in a profile is the user's job**: tell them to run `agy-accounts.sh login N` in their own terminal (browser step, you can't enter their login). Never read or print anything under `~/.agy_accounts` or the token files.
+- Don't rotate accounts to get around usage limits; use the account the user picked.
 
 ## Troubleshooting
 - `agy: command not found` - it installs to `~/.local/bin/agy`; add that folder to PATH or reinstall: `curl -fsSL https://antigravity.google/cli/install.sh | bash`.
-- Sign-in errors - ask the user to run `agy` once in a normal terminal and sign in.
+- Sign-in errors - ask the user to run `agy` once in a normal terminal and sign in (for a profile: `agy-accounts.sh login N`).
 - `jetski: no output produced — a tool required the "command" permission...` - headless mode auto-denies any shell command not in `run.sh`'s allowlist, and one denial ends the run with nothing done. Find the blocked command with `agy -p "..." --output-format stream-json | grep -o '"CommandLine":"[^"]*"'`, then add a safe read-only/check command to the allowlist in `run.sh`, or pass `AGY_ALLOW` for one run.
 - List models: `agy models`.
