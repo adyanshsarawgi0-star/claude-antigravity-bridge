@@ -30,7 +30,7 @@ echo "claude-antigravity-bridge installer"
 echo
 
 # 1. Check the repo files are here
-for f in skill/SKILL.md skill/run.sh skill/think-like-claude.md skill/self-review.md CLAUDE_RULE.md; do
+for f in skill/SKILL.md skill/run.sh skill/agy-status.sh skill/think-like-claude.md skill/self-review.md CLAUDE_RULE.md; do
   [ -f "$REPO_DIR/$f" ] || fail "missing $f - run install.sh from inside the cloned repo"
 done
 
@@ -85,7 +85,7 @@ echo
 # 3. Copy the skill
 echo "Installing skill to $SKILL_DIR ..."
 mkdir -p "$SKILL_DIR"
-for f in SKILL.md run.sh think-like-claude.md self-review.md; do
+for f in SKILL.md run.sh agy-status.sh think-like-claude.md self-review.md; do
   dest="$SKILL_DIR/$f"
   if [ -e "$dest" ] && cmp -s "$REPO_DIR/skill/$f" "$dest"; then
     ok "$f already up to date"
@@ -95,7 +95,7 @@ for f in SKILL.md run.sh think-like-claude.md self-review.md; do
   cp "$REPO_DIR/skill/$f" "$dest"
   ok "installed $f"
 done
-chmod +x "$SKILL_DIR/run.sh"
+chmod +x "$SKILL_DIR/run.sh" "$SKILL_DIR/agy-status.sh"
 echo
 
 # 4. Add the rule to ~/.claude/CLAUDE.md once

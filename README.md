@@ -53,6 +53,57 @@ cp -R examples/demo ~/bridge-demo && cp examples/task-template.txt ~/bridge-demo
 cd ~/bridge-demo && git init -q && ~/.claude/skills/antigravity-delegate/run.sh task.txt
 ```
 
+## Set it up with Claude (easiest way)
+
+1. **Paste the repo into Claude Code** and say:
+   > Install this repo for me: https://github.com/YOUR-USERNAME/claude-antigravity-bridge
+   > Clone it, run `./install.sh`, and tell me what's left.
+
+   Claude clones it and installs the skill and rule. It will also install `agy` if it's missing.
+2. **Sign in to Antigravity yourself, once.** Claude can't do this part: it needs your Google login, and Claude never enters passwords for you. Open a terminal and run:
+   ```bash
+   agy
+   ```
+   A browser window opens. Sign in with your Google account, then type `/exit`.
+3. **Ask Claude to check it works:**
+   > Check my Antigravity setup: how many accounts are signed in, and how much usage is left?
+
+   Claude runs `agy-status.sh` and answers.
+4. **Start a new Claude Code session** and say `use Antigravity ...` on any simple task.
+
+### Check accounts and usage
+
+```bash
+~/.claude/skills/antigravity-delegate/agy-status.sh          # email hidden
+~/.claude/skills/antigravity-delegate/agy-status.sh --email  # show the email
+```
+
+Example output (numbers change):
+
+```
+== Accounts ==
+Signed in (active): 1
+Other saved accounts: 0
+Active account: (hidden)
+
+== Usage left (active account) ==
+Gemini Models   Weekly Limit Remaining      97%   <reset time>
+Gemini Models   Five Hour Limit Remaining   97%   <reset time>
+
+== Credits ==
+Remaining credits   0
+```
+
+- **Weekly limit** and **5-hour limit** are the two limits `agy` reports through its `/usage` command. The percentage is what is left.
+- The reset times are shown in UTC.
+- Usage is for the **active** account only. `agy` has no command to list usage for every saved account.
+- `agy` does **not** say whether an account is Free or Pro. Check that on your Antigravity account page. [VERIFY: what the weekly and 5-hour limits are for Free vs Pro.]
+- Claude shows your email only if you ask for it.
+
+### Using a second account (for example a free one)
+
+There is no `agy login` command. Sign-in happens inside the interactive app: run `agy` in a terminal and sign in with the other Google account in the browser. `agy` keeps a list of earlier accounts, so `agy-status.sh` can show how many are saved. [VERIFY: how to switch between saved accounts; no switch command was found in `agy` 1.5.21.] Use accounts you own, and follow Google's terms.
+
 ## How it works
 
 ```

@@ -53,6 +53,13 @@ Gemini on its own tends to rush: skips reading the code, leaves placeholders, mi
 
 5. **Report** to the user: what was delegated, what changed, what you fixed after review.
 
+## Accounts and usage
+When the user asks how many accounts are signed in, how much usage is left, or "5 hour / weekly limit", run:
+```bash
+~/.claude/skills/antigravity-delegate/agy-status.sh
+```
+It prints the account count, the weekly and 5-hour limit left, and credits. **Never show the email** unless the user asks for it; then run it with `--email`. It cannot tell Free from Pro: say that, and send the user to the Antigravity account page. Usage is for the active account only. To sign in with another account, the user has to run `agy` in their own terminal (you can't enter passwords for them).
+
 ## Troubleshooting
 - `agy: command not found` - it installs to `~/.local/bin/agy`; add that folder to PATH or reinstall: `curl -fsSL https://antigravity.google/cli/install.sh | bash`.
 - Sign-in errors - ask the user to run `agy` once in a normal terminal and sign in.
