@@ -22,7 +22,7 @@ ACCOUNTS_FILE="$HOME/.gemini/google_accounts.json"
 
 echo "== Accounts =="
 if [ -n "${AGY_PROFILE:-}" ] && [ "$AGY_PROFILE" != main ]; then
-  if [ -s "$HOME/.gemini/antigravity-cli/antigravity-oauth-token" ]; then echo "Profile $AGY_PROFILE: signed in"; else echo "Profile $AGY_PROFILE: not signed in"; fi
+  echo "Profile $AGY_PROFILE (usage below proves the sign-in works)"
 elif [ -f "$ACCOUNTS_FILE" ]; then
   python3 -I - "$ACCOUNTS_FILE" "$SHOW_EMAIL" <<'PY'
 import json, sys

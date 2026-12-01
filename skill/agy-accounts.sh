@@ -35,8 +35,11 @@ profile_home() {
   esac
 }
 
-signed_in() { # signed_in <home> -> prints "yes" or "no" (looks for agy's saved sign-in token, never reads it)
-  if [ -s "$1/.gemini/antigravity-cli/antigravity-oauth-token" ]; then echo yes; else echo no; fi
+signed_in() { # signed_in <home> -> "yes" or "no". Looks for a saved login (token file, or an item in the profile keychain); never reads the secret.
+  local H="$1" KC="$1/Library/Keychains/login.keychain-db"
+  if [ -s "$H/.gemini/antigravity-cli/antigravity-oauth-token" ]; then echo yes; return; fi
+  if [ "$H" != "$REAL_HOME" ] && [ -e "$KC" ] && HOME="$H" security dump-keychain "$KC" 2>/dev/null | grep -q '"svce"<blob>="gemini"'; then echo yes; return; fi
+  echo no
 }
 
 # prep_keychain <profile home>: macOS only. agy stores its login in the Keychain, and a profile's
