@@ -1,0 +1,9 @@
+GOAL: Add a subtract(a, b) function to mathutil.py and unit tests for it.
+CONTEXT: Small Python utility module with no dependencies. Tests use the standard unittest module.
+FILES TO EDIT/CREATE: mathutil.py, test_mathutil.py
+DO NOT TOUCH: anything else
+STYLE EXAMPLE: mathutil.py (the existing add function)
+REQUIREMENTS:
+- subtract(a, b) returns a - b, same style as add (no type hints, one-line docstring)
+- tests cover positive, negative, zero and float inputs for add and subtract
+ACCEPTANCE: `python3 -m unittest` passes
