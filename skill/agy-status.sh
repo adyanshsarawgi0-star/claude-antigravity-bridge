@@ -14,6 +14,7 @@ AGY="${AGY_BIN:-$(command -v agy || echo "$HOME/.local/bin/agy")}"
 
 if [ -n "${AGY_PROFILE:-}" ] && [ "$AGY_PROFILE" != main ]; then
   case "$AGY_PROFILE" in *[!0-9]*) echo "AGY_PROFILE must be a number or main" >&2; exit 2;; esac
+  "$(cd "$(dirname "$0")" && pwd)/agy-accounts.sh" prep "$AGY_PROFILE" || true   # avoids the macOS "Keychain Not Found" pop-up
   export HOME="${AGY_PROFILES_DIR:-$HOME/.agy_accounts}/acc$AGY_PROFILE"
   [ -d "$HOME/.gemini" ] || { echo "profile $AGY_PROFILE is not set up. Run: agy-accounts.sh login $AGY_PROFILE" >&2; exit 2; }
 fi

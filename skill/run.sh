@@ -27,6 +27,7 @@ if [[ -n "${AGY_PROFILE:-}" && "$AGY_PROFILE" != "main" ]]; then
   AGY_HOME="${AGY_PROFILES_DIR:-$HOME/.agy_accounts}/acc$AGY_PROFILE"
   [[ -d "$AGY_HOME/.gemini" ]] || { echo "profile $AGY_PROFILE is not set up. Run: agy-accounts.sh login $AGY_PROFILE" >&2; exit 2; }
 fi
+[[ -n "$AGY_HOME" ]] && "$DIR/agy-accounts.sh" prep "$AGY_PROFILE" || true   # own keychain, avoids the macOS "Keychain Not Found" pop-up
 run_agy() { if [[ -n "$AGY_HOME" ]]; then HOME="$AGY_HOME" "$AGY" "$@"; else "$AGY" "$@"; fi; }
 
 # Headless agy can't ask for permission: ANY command not allowed here is auto-denied

@@ -39,12 +39,29 @@ signed_in() { # signed_in <home> -> prints "yes" or "no" (looks for agy's saved 
   if [ -s "$1/.gemini/antigravity-cli/antigravity-oauth-token" ]; then echo yes; else echo no; fi
 }
 
+# prep_keychain <profile home>: macOS only. agy stores its login in the Keychain, and a profile's
+# home folder has none, so macOS shows a "Keychain Not Found" pop-up. Give each profile its own
+# small keychain (empty password, never auto-locks). Your real login keychain is not touched.
+prep_keychain() {
+  [ "$(uname)" = Darwin ] && command -v security >/dev/null 2>&1 || return 0
+  local P="$1" KC="$1/Library/Keychains/login.keychain-db"
+  [ "$P" = "$REAL_HOME" ] && return 0
+  if [ ! -e "$KC" ]; then
+    mkdir -p "$P/Library/Keychains"
+    HOME="$P" security create-keychain -p "" login.keychain >/dev/null 2>&1 || return 0
+    HOME="$P" security default-keychain -s "$KC" >/dev/null 2>&1 || true
+    HOME="$P" security set-keychain-settings "$KC" >/dev/null 2>&1 || true
+  fi
+  HOME="$P" security unlock-keychain -p "" "$KC" >/dev/null 2>&1 || true
+}
+
 cmd="${1:-help}"; shift || true
 case "$cmd" in
   login)
     P="$(profile_home "${1:-}")"
     [ "$1" = main ] && die "'main' is your normal login: just run 'agy' yourself."
     mkdir -p "$P/.gemini/config"
+    prep_keychain "$P"
     # share your MCP servers and skills with this profile
     [ -e "$REAL_HOME/.gemini/config/mcp_config.json" ] && [ ! -e "$P/.gemini/config/mcp_config.json" ] && ln -s "$REAL_HOME/.gemini/config/mcp_config.json" "$P/.gemini/config/mcp_config.json"
     [ -e "$REAL_HOME/.gemini/config/skills" ] && [ ! -e "$P/.gemini/config/skills" ] && ln -s "$REAL_HOME/.gemini/config/skills" "$P/.gemini/config/skills"
@@ -64,16 +81,21 @@ case "$cmd" in
   status)
     P="$(profile_home "${1:-}")"
     [ "$(signed_in "$P")" = yes ] || die "profile $1 is not signed in. Run: agy-accounts.sh login $1"
+    prep_keychain "$P"
     echo "== Usage left (profile $1) =="
     HOME="$P" "$AGY" -p "/usage" --print-timeout 90s 2>&1 | sed -E "$HIDE_EMAIL"
     echo; echo "== Credits (profile $1) =="
     HOME="$P" "$AGY" -p "/credits" --print-timeout 90s 2>&1 | sed -E "$HIDE_EMAIL"
+    ;;
+  prep)  # used by run.sh / agy-status.sh
+    prep_keychain "$(profile_home "${1:-}")"
     ;;
   run)
     N="${1:-}"; shift || true
     [ -n "$N" ] && [ $# -ge 1 ] || die "usage: agy-accounts.sh run <N|main> <task file or text>"
     P="$(profile_home "$N")"
     [ "$(signed_in "$P")" = yes ] || die "profile $N is not signed in. Run: agy-accounts.sh login $N"
+    prep_keychain "$P"
     AGY_PROFILE="$N" exec "$HERE/run.sh" "$@"
     ;;
   *)

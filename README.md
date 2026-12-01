@@ -125,6 +125,7 @@ How to sign in a profile: run `agy-accounts.sh login N` in your own terminal. A 
 Using it with Claude: tell Claude which profile to use, for example "use Antigravity with account 3". Claude then runs `AGY_PROFILE=3 run.sh task.txt`. If you say nothing, it uses `main`.
 
 Good to know:
+- On macOS, each profile gets its own small keychain in its folder, so you don't get the "Keychain Not Found" pop-up. It has an empty password and holds only that profile's Antigravity sign-in. Your real login keychain is not touched. If you ran `HOME=... agy` by hand before and saw the pop-up, click **Cancel**, then use the helper script instead.
 - Profile folders hold your sign-in tokens. Never share or commit `~/.agy_accounts`.
 - A profile runs with a different `HOME`, so tools that read `~/.gitconfig`, `~/.npmrc` or a Node version manager from your real home won't see them while it runs. Project-local config still works.
 - A profile can be signed in but still blocked by Google (for example an account that fails an age check). `status N` shows whether it really works.
