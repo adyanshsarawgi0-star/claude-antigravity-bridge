@@ -20,15 +20,16 @@ TIMEOUT="${AGY_TIMEOUT:-900s}"
 
 # Headless agy can't ask for permission: ANY command not allowed here is auto-denied
 # and ends the run with no output. So pre-allow read-only look-around commands
-# (ls, cat, grep...) plus build/type-check/lint/test. Override with AGY_ALLOW='["command(x)",...]'.
-ALLOW="${AGY_ALLOW:-[\"write_file(**)\",\"command(ls)\",\"command(pwd)\",\"command(cat)\",\"command(head)\",\"command(tail)\",\"command(wc)\",\"command(find)\",\"command(grep)\",\"command(rg)\",\"command(tree)\",\"command(file)\",\"command(git log)\",\"command(git show)\",\"command(git ls-files)\",\"command(python3 -m py_compile)\",\"command(node --check)\",\"command(git diff)\",\"command(git status)\",\"command(node --test)\",\"command(npm test)\",\"command(npm run build)\",\"command(npm run lint)\",\"command(npm run typecheck)\",\"command(npx tsc --noEmit)\",\"command(npx eslint)\",\"command(pnpm test)\",\"command(pnpm build)\",\"command(yarn test)\",\"command(yarn build)\",\"command(pytest)\",\"command(python -m pytest)\",\"command(python3 -m pytest)\",\"command(python3 -m unittest)\",\"command(python -m unittest)\",\"command(ruff check)\",\"command(go build)\",\"command(go test)\",\"command(cargo build)\",\"command(cargo test)\"]}"
+# (ls, cat, grep...) plus build/type-check/lint/test. Build and test commands run
+# the project's own code, so use this only on projects you trust. Override with AGY_ALLOW='["command(x)",...]'.
+ALLOW="${AGY_ALLOW:-[\"write_file(**)\",\"command(ls)\",\"command(pwd)\",\"command(cat)\",\"command(head)\",\"command(tail)\",\"command(wc)\",\"command(grep)\",\"command(tree)\",\"command(file)\",\"command(git log)\",\"command(git show)\",\"command(git ls-files)\",\"command(python3 -m py_compile)\",\"command(node --check)\",\"command(git diff)\",\"command(git status)\",\"command(node --test)\",\"command(npm test)\",\"command(npm run build)\",\"command(npm run lint)\",\"command(npm run typecheck)\",\"command(npx tsc --noEmit)\",\"command(npx eslint)\",\"command(pnpm test)\",\"command(pnpm build)\",\"command(yarn test)\",\"command(yarn build)\",\"command(pytest)\",\"command(python -m pytest)\",\"command(python3 -m pytest)\",\"command(python3 -m unittest)\",\"command(python -m unittest)\",\"command(ruff check)\",\"command(go build)\",\"command(go test)\",\"command(cargo build)\",\"command(cargo test)\"]}"
 SETTINGS="{\"permissions\":{\"allow\":$ALLOW}}"
 
 if [[ $# -ge 1 && -f "$1" ]]; then task="$(cat "$1")"; else task="$*"; fi
 [[ -z "${task// }" ]] && { echo "usage: run.sh <task file or text>" >&2; exit 2; }
 
 LIMITS="## TOOL LIMITS (headless run - read first)
-Only these shell commands are allowed: ls, pwd, cat, head, tail, wc, find, grep, rg, tree, file, git diff/status/log/show/ls-files, python3 -m py_compile, node --check, and the project's build/test/lint commands. Any other shell command is blocked and ENDS the whole run, so never use rm, mv, cp, mkdir, touch, echo >, curl, npm install, or run scripts. Prefer your built-in file read/list tools, and always create and edit files with your file-writing tools, never with the shell.
+Only these shell commands are allowed: ls, pwd, cat, head, tail, wc, grep, tree, file, git diff/status/log/show/ls-files, python3 -m py_compile, node --check, and the project's build/test/lint commands. Any other shell command is blocked and ENDS the whole run, so never use rm, mv, cp, mkdir, touch, echo >, curl, npm install, or run scripts. Prefer your built-in file read/list tools, and always create and edit files with your file-writing tools, never with the shell.
 "
 
 prompt="$LIMITS

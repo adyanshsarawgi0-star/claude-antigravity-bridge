@@ -1,4 +1,4 @@
-# YouTube Short: Claude + Antigravity bridge (≈52 s, Hinglish, on camera)
+# YouTube Short: Claude + Antigravity bridge (≈56 s, Hinglish, on camera)
 
 Speaking rule: max 2.6 words per second. Each block's word count is under its limit.
 Edit rule: a cut every 2-4 s, never inside a sentence. Talking-head clips at 1.1x speed. Export 1080p, 30 fps, 9:16.
@@ -8,23 +8,21 @@ Captions: one line at a time, centre-lower third, max ~5 words per caption.
 
 | Time | You say (on camera) | Words / limit | On screen (cut every 2-4 s) |
 |---|---|---|---|
-| 0:00-0:03 | "Claude ka usage khatam? Ye setup dekho." | 7 / 7.8 | **Frame 1:** you pointing at a laptop showing Claude's "usage limit reached" message. Text box: **"Claude ka usage khatam? Ye setup use karo, FREE"** |
+| 0:00-0:03 | "Claude ka usage khatam? Ye setup dekho." | 7 / 7.8 | **Frame 1:** you pointing at a laptop showing Claude's "usage limit reached" message. Text box: **"Claude ka usage khatam? Ye setup use karo, FREE repo"** |
 | 0:03-0:06 | "Claude coding mein best hai." | 5 / 7.8 | Claude Code writing code in the terminal |
 | 0:06-0:10 | "Lekin limit bahut jaldi khatam ho jaati hai." | 8 / 10.4 | Zoom on the limit / usage message |
 | 0:10-0:15 | "Chhote kaam, jaise CSS, tests, boilerplate, pe bhi usage jaata hai." | 11 / 13 | Fast cuts: a CSS file, a test file, a boilerplate file (≈1.5 s each) |
 | 0:15-0:18 | "Solution simple hai. Claude sochega, Gemini likhega." | 7 / 7.8 | You on camera, text box: **"Claude = brain, Gemini = hands"** |
-| 0:18-0:23 | "Step one: Antigravity CLI install karo, sirf ek command." | 9 / 13 | Terminal: paste the `curl ... install.sh` command, press Enter. Text: **STEP 1** |
-| 0:23-0:30 | "Step two: mera repo clone karo, aur install dot sh chalao." | 11 / 18 | Terminal: `git clone`, `cd`, `./install.sh` with the green [ok] lines. Text: **STEP 2** |
+| 0:18-0:23 | "Step one: Antigravity CLI install karo, sirf ek command." | 9 / 13 | Terminal: paste the `curl ... install.sh` command, press Enter. Text: **STEP 1**. Cut at 0:20: zoom on the command |
+| 0:23-0:30 | "Step two: mera repo clone karo, aur install dot sh chalao." | 11 / 18 | Terminal: `git clone`, `cd`, `./install.sh` with the green [ok] lines. Text: **STEP 2**. Cuts at 0:25 (zoom on clone) and 0:28 (zoom on [ok] lines) |
 | 0:30-0:34 | "Step three: Claude ko bas bolo, use Antigravity." | 8 / 10.4 | Claude Code: typing "use Antigravity to ..." Text: **STEP 3** |
 | 0:34-0:40 | "Claude plan banata hai, Gemini code likhta hai, Claude check karta hai." | 12 / 15.6 | Simple arrow graphic: Claude → Gemini → Claude ✓ |
 | 0:40-0:44 | "Dekho, maine bola: tests likho." | 5 / 10.4 | Real recording: the task being sent |
 | 0:44-0:50 | "Gemini ne likhe, Claude ne check kiye. Sab pass." | 9 / 15.6 | Real recording: run.sh output → `git diff` → tests "OK" (speed up 2-4x, cut on each step) |
 | 0:50-0:53 | "Repo link description mein." | 4 / 7.8 | You pointing down; text box: **"Link in description"** |
-| 0:53-0:55 | "Kaunsa task delegate karun? Comment karo." | 6 / 5.2 | Text box: **"Comment: kaunsa task?"** |
+| 0:53-0:56 | "Kaunsa task delegate karun? Comment karo." | 6 / 7.8 | Text box: **"Comment: kaunsa task?"** |
 
-Total ≈ 102 spoken words in 55 s (≈1.9 words/s average).
-The last line is slightly over the per-second limit for its 2 s, so it's fine to let the clip run to 0:56; don't speed it up.
-
+Total ≈ 102 spoken words in 56 s (≈1.8 words/s average).
 ## What to record (shot list)
 
 | # | What | Length to record | Used at |

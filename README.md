@@ -22,7 +22,7 @@ Then run `agy` once in a terminal to sign in, and check it with `agy models`.
 ## Install
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/claude-antigravity-bridge.git
+git clone https://github.com/adyanshsarawgi0-star/claude-antigravity-bridge.git
 ```
 
 ```bash
@@ -43,10 +43,14 @@ Open a **new** Claude Code session inside any git project and say:
 
 Claude writes a task, runs it through Gemini, then shows you the diff and runs the test.
 
-You can also run the bridge by hand, without Claude, from your project root:
+You can also run the bridge by hand, without Claude, on the demo project. From the cloned repo folder:
 
 ```bash
-~/.claude/skills/antigravity-delegate/run.sh examples/task-template.txt
+cp -R examples/demo ~/bridge-demo && cp examples/task-template.txt ~/bridge-demo/task.txt
+```
+
+```bash
+cd ~/bridge-demo && git init -q && ~/.claude/skills/antigravity-delegate/run.sh task.txt
 ```
 
 ## How it works
@@ -90,13 +94,7 @@ You can also run the bridge by hand, without Claude, from your project root:
 
 Model list below is what `agy models` showed on the author's account with `agy` 1.5.21. Run `agy models` yourself to see yours.
 
-| | Free account | Pro account |
-|---|---|---|
-| This bridge (skill, `run.sh`, review loop) | Works | Works |
-| Models `gemini-4-hydrogen-low / medium / high / xhigh` | [VERIFY] | Listed on the author's account [VERIFY: confirm the author's account tier] |
-| Usage limits (requests per day / hour) | [VERIFY] | [VERIFY] |
-| Speed / queueing | [VERIFY] | [VERIFY] |
-| Antigravity Pro through the Jio offer | n/a | [VERIFY: offer terms and who qualifies] |
+The skill, `run.sh` and the review loop are plain scripts around `agy`. Which models, usage limits and speed you get depends on your Antigravity account and can change, so check your own account. The author has not compared free and Pro accounts.
 
 If a model isn't available on your account, set a lighter one, for example:
 
@@ -125,7 +123,9 @@ jetski: no output produced — a tool required the "command" permission that hea
 
 In headless mode (`agy -p`), nobody is there to approve a shell command. Any command that isn't on the allowlist is denied, **and that one denial ends the whole run** with nothing done.
 
-`run.sh` pre-allows only safe commands: look-around commands (`ls`, `cat`, `grep`, `find`, `head`, `tail`, `git diff/status/log/show`) and common build / lint / test commands (`npm test`, `npm run build`, `pytest`, `python3 -m unittest`, `go test`, `cargo test`, ...). It also tells Gemini which commands it may use.
+`run.sh` pre-allows a limited list: look-around commands (`ls`, `cat`, `grep`, `head`, `tail`, `git diff/status/log/show`) and common build / lint / test commands (`npm test`, `npm run build`, `pytest`, `python3 -m unittest`, `go test`, `cargo test`, ...). It also tells Gemini which commands it may use.
+
+**This is not a sandbox.** Build and test commands run the project's own code, and Gemini can write files (`write_file(**)`), including the files those commands run. Use the bridge only on projects you trust.
 
 To see which command was blocked:
 
@@ -139,7 +139,7 @@ Then either add it to the `ALLOW` list in `skill/run.sh` (and reinstall), or pas
 AGY_ALLOW='["write_file(**)","command(ls)","command(cat)","command(make test)"]' ~/.claude/skills/antigravity-delegate/run.sh task.txt
 ```
 
-Only add commands that are safe to run without asking you (read, build, test). Don't add `rm`, `curl`, `npm install` or similar.
+Only add commands you are happy to run without being asked. Don't add `rm`, `find`, `curl`, `npm install` or similar.
 
 ### `--dangerously-skip-permissions`
 
