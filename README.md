@@ -11,13 +11,13 @@ One install script, one skill, one rule in your `CLAUDE.md`.
 - **macOS or Linux** (bash)
 - Recommended: your project in a **git** repo, so every change can be reviewed and undone
 
-Install `agy` if you don't have it:
+`install.sh` installs `agy` for you if it is missing (it runs Google's official installer). To skip that, run `AGY_AUTO_INSTALL=0 ./install.sh` and install `agy` yourself:
 
 ```bash
 curl -fsSL https://antigravity.google/cli/install.sh | bash
 ```
 
-Then run `agy` once in a terminal to sign in, and check it with `agy models`.
+After the install, run `agy` once in a terminal to sign in, and check it with `agy models`.
 
 ## Install
 

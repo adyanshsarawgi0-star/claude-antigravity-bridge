@@ -2,6 +2,7 @@
 # claude-antigravity-bridge installer
 # - copies the skill to ~/.claude/skills/antigravity-delegate/
 # - adds the delegation rule to ~/.claude/CLAUDE.md (only once)
+# - installs the Antigravity CLI (agy) automatically if it is missing (skip with AGY_AUTO_INSTALL=0)
 # - never overwrites a file without saving a .bak copy first
 set -euo pipefail
 
@@ -49,9 +50,35 @@ elif [ -x "$HOME/.local/bin/agy" ]; then
   warn "Add this line to ~/.zshrc or ~/.bashrc, then open a new terminal:"
   warn '  export PATH="$HOME/.local/bin:$PATH"'
 else
-  warn "Antigravity CLI ('agy') not found. Install it:"
-  warn "  curl -fsSL https://antigravity.google/cli/install.sh | bash"
-  MISSING=1
+  warn "Antigravity CLI ('agy') not found."
+  AGY_URL="https://antigravity.google/cli/install.sh"
+  DO_INSTALL=1
+  [ "${AGY_AUTO_INSTALL:-1}" = 0 ] && DO_INSTALL=0
+  if [ "$DO_INSTALL" = 1 ]; then
+    echo "  Installing it for you from $AGY_URL ..."
+    echo "  (to skip this, run:  AGY_AUTO_INSTALL=0 ./install.sh)"
+  fi
+  if [ "$DO_INSTALL" = 1 ]; then
+    if curl -fsSL "$AGY_URL" | bash; then
+      export PATH="$HOME/.local/bin:$PATH"
+      if command -v agy >/dev/null 2>&1; then
+        ok "Antigravity CLI installed: $(command -v agy)"
+        warn "If 'agy' is not found in a new terminal, add to ~/.zshrc or ~/.bashrc:"
+        warn '  export PATH="$HOME/.local/bin:$PATH"'
+      else
+        warn "agy installer finished but 'agy' is not on PATH yet. Open a new terminal."
+        MISSING=1
+      fi
+    else
+      warn "agy install failed. Install it by hand:  curl -fsSL $AGY_URL | bash"
+      MISSING=1
+    fi
+  else
+    warn "Skipped. Install it later with:"
+    warn "  curl -fsSL $AGY_URL | bash"
+    warn "(or re-run without AGY_AUTO_INSTALL=0 to install it automatically)"
+    MISSING=1
+  fi
 fi
 echo
 
